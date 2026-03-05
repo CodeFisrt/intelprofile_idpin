@@ -1,0 +1,54 @@
+<div class="register-page">
+  <div class="register-card card">
+    <h1>Create account</h1>
+    <p class="subtitle">IntelProfile IDPIN</p>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <span class="error-message">Valid email is required</span>
+        }
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Min 8 characters" />
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <span class="error-message">Password required (min 8)</span>
+        }
+      </div>
+      <div class="form-group">
+        <label for="user_type">Register as</label>
+        <select id="user_type" formControlName="user_type">
+          @for (opt of userTypes; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="first_name">First name (optional)</label>
+        <input id="first_name" type="text" formControlName="first_name" />
+      </div>
+      <div class="form-group">
+        <label for="last_name">Last name (optional)</label>
+        <input id="last_name" type="text" formControlName="last_name" />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" type="text" formControlName="phone" />
+      </div>
+      @if (error) {
+        <div class="error-message" style="margin-bottom: 1rem;">{{ error }}</div>
+      }
+      @if (success) {
+        <div style="color: #059669; margin-bottom: 1rem;">{{ success }}</div>
+      }
+      <button type="submit" class="btn btn-primary" [disabled]="loading" style="width: 100%;">
+        {{ loading ? 'Creating...' : 'Register' }}
+      </button>
+    </form>
+    <p class="footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

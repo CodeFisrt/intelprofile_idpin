@@ -1,0 +1,19 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  <p class="welcome">Welcome, {{ auth.currentUser()?.email }}</p>
+  <div class="cards">
+    <div class="card">
+      <h2>Quick actions</h2>
+      <ul>
+        <li><a routerLink="/profile">View my profile</a></li>
+        <li><a routerLink="/candidates">Browse candidates</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Account</h2>
+      <p><strong>Type:</strong> {{ auth.currentUser()?.user_type }}</p>
+      <p><strong>Status:</strong> {{ auth.currentUser()?.approval_status }}</p>
+      <p><strong>Roles:</strong> {{ auth.currentUser()?.roles?.join(', ') }}</p>
+    </div>
+  </div>
+</div>

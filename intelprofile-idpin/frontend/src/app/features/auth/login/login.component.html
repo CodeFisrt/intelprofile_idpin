@@ -1,0 +1,31 @@
+<div class="login-page">
+  <div class="login-card card">
+    <h1>IntelProfile IDPIN</h1>
+    <p class="subtitle">Sign in to your account</p>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <span class="error-message">Valid email is required</span>
+        }
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <span class="error-message">Password is required</span>
+        }
+      </div>
+      @if (error) {
+        <div class="error-message" style="margin-bottom: 1rem;">{{ error }}</div>
+      }
+      <button type="submit" class="btn btn-primary" [disabled]="loading" style="width: 100%;">
+        {{ loading ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+    <p class="footer">
+      Don't have an account? <a routerLink="/register">Register</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="profile">
+  <h1>My Profile</h1>
+  @if (loading) {
+    <p>Loading...</p>
+  } @else if (error) {
+    <div class="card">
+      <p class="error-message">{{ error }}</p>
+    </div>
+  } @else if (profile) {
+    <div class="card">
+      <h2>Candidate info</h2>
+      <p><strong>Number:</strong> {{ profile.candidate_number }}</p>
+      <p><strong>Name:</strong> {{ profile.first_name }} {{ profile.last_name }}</p>
+      <p><strong>Status:</strong> {{ profile.registration_status }}</p>
+      @if (profile.phone) {
+        <p><strong>Phone:</strong> {{ profile.phone }}</p>
+      }
+      @if (profile.reference_name) {
+        <p><strong>Reference:</strong> {{ profile.reference_name }} {{ profile.reference_contact }}</p>
+      }
+      @if (profile.QrCode?.file_path) {
+        <p><strong>QR:</strong> {{ profile.QrCode?.file_path }}</p>
+      }
+    </div>
+    @if (profile.CandidateEducations?.length) {
+      <div class="card">
+        <h2>Education</h2>
+        <ul>
+          @for (e of profile.CandidateEducations; track $index) {
+            <li>{{ e | json }}</li>
+          }
+        </ul>
+      </div>
+    }
+    @if (profile.CandidateExperiences?.length) {
+      <div class="card">
+        <h2>Experience</h2>
+        <ul>
+          @for (e of profile.CandidateExperiences; track $index) {
+            <li>{{ e | json }}</li>
+          }
+        </ul>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,47 @@
+<div class="candidate-list">
+  <h1>Candidates</h1>
+  <div class="card">
+    <h2>Search by candidate number</h2>
+    <div class="search-row">
+      <input
+        type="text"
+        [(ngModel)]="searchNumber"
+        placeholder="e.g. IDP-000001-2026"
+        (keyup.enter)="searchByNumber()"
+      />
+      <button type="button" class="btn btn-primary" (click)="searchByNumber()">Search</button>
+    </div>
+    @if (error) {
+      <p class="error-message">{{ error }}</p>
+    }
+  </div>
+  @if (loading) {
+    <p>Loading...</p>
+  } @else {
+    <div class="card">
+      <h2>Results</h2>
+      @if (candidates.length === 0) {
+        <p class="muted">No candidates to show. Use search or view your profile if you are a candidate.</p>
+      } @else {
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Number</th>
+              <th>Name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of candidates; track c.id) {
+              <tr>
+                <td>{{ c.candidate_number }}</td>
+                <td>{{ c.first_name }} {{ c.last_name }}</td>
+                <td>{{ c.registration_status }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+</div>
